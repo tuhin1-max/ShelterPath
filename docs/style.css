@@ -1,0 +1,77 @@
+body {
+    background: #0b1120;
+    color: #e2e8f0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+#map {
+    height: 100%;
+    width: 100%;
+    background: #0f172a;
+}
+
+.leaflet-popup-content-wrapper {
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #334155;
+}
+
+.leaflet-popup-tip {
+    background: #1e293b;
+}
+
+/* Layer Switcher Dark Style */
+.leaflet-control-layers {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+    border: 1px solid #334155 !important;
+    border-radius: 10px !important;
+    padding: 4px 6px !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+.leaflet-control-layers-expanded {
+    padding: 8px 12px !important;
+}
+
+.leaflet-control-layers label {
+    color: #e2e8f0 !important;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Animated BFS Route */
+.pulse-route {
+    stroke-dasharray: 10, 10;
+    animation: dash 1s linear infinite;
+}
+
+@keyframes dash {
+    to {
+        stroke-dashoffset: -20;
+    }
+}
+
+/* Permanent Village & Shelter Labels */
+.node-label {
+    background: rgba(15, 23, 42, 0.88) !important;
+    color: #f8fafc !important;
+    border: 1px solid #334155 !important;
+    border-radius: 6px !important;
+    padding: 2px 6px !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45) !important;
+}
+
+.node-label::before {
+    border-top-color: rgba(15, 23, 42, 0.88) !important;
+}
+
+/* Interactive Tour Spotlight Highlight */
+.tour-highlight {
+    position: relative !important;
+    z-index: 2005 !important;
+    box-shadow: 0 0 0 4px #14b8a6, 0 0 30px rgba(20, 184, 166, 0.65) !important;
+    border-radius: 12px;
+}
