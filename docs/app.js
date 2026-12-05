@@ -2,8 +2,8 @@
 const map = L.map('map').setView([25.066, 91.398], 13);
 
 // 3 Real Map Layers
-const streetMap = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '© OpenStreetMap contributors',
+const streetMap = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution: '© OpenStreetMap © CARTO',
     maxZoom: 19
 });
 
