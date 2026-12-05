@@ -160,7 +160,7 @@ map.on('click', (e) => {
 
 async function runCppAnalysis() {
     try {
-        const res = await fetch('/api/analyze', {
+        const res = await fetch('https://shelterpath.onrender.com/api/analyze', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ locations, roads, startId })
