@@ -20,7 +20,6 @@ body {
     background: #1e293b;
 }
 
-/* Layer Switcher Dark Style */
 .leaflet-control-layers {
     background: #0f172a !important;
     color: #f8fafc !important;
@@ -40,7 +39,6 @@ body {
     cursor: pointer;
 }
 
-/* Animated BFS Route */
 .pulse-route {
     stroke-dasharray: 10, 10;
     animation: dash 1s linear infinite;
@@ -52,7 +50,6 @@ body {
     }
 }
 
-/* Permanent Village & Shelter Labels */
 .node-label {
     background: rgba(15, 23, 42, 0.88) !important;
     color: #f8fafc !important;
@@ -68,7 +65,6 @@ body {
     border-top-color: rgba(15, 23, 42, 0.88) !important;
 }
 
-/* Interactive Tour Spotlight Highlight */
 .tour-highlight {
     position: relative !important;
     z-index: 2005 !important;

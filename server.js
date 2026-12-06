@@ -10,7 +10,6 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'docs')));
 
-// সার্ভার 24/7 জাগিয়ে রাখার জন্য হেলথ চেক রুট
 app.get('/health', (req, res) => {
     res.status(200).send('OK');
 });

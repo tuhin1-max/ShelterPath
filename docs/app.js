@@ -1,7 +1,5 @@
-// Map centered on Sunamganj (Flood-prone region in Bangladesh)
 const map = L.map('map').setView([25.066, 91.398], 13);
 
-// 3 Real Map Layers
 const streetMap = L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
     attribution: '© OpenStreetMap © CARTO',
     maxZoom: 19
@@ -17,10 +15,8 @@ const darkMap = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/
     maxZoom: 19
 });
 
-// Default: Real Street Map
 streetMap.addTo(map);
 
-// Layer Switcher Button (Top-Right of Map)
 L.control.layers({
     "Real Street Map": streetMap,
     "Satellite View": satelliteMap,
@@ -105,12 +101,13 @@ function setMode(mode) {
     currentMode = mode;
     roadStartNode = null;
     document.querySelectorAll('.mode-btn').forEach(btn => {
-        btn.classList.remove('bg-teal-600', 'text-white');
-        btn.classList.add('bg-slate-800', 'text-slate-300');
+        btn.classList.remove('bg-teal-600', 'bg-red-600', 'text-white');
+        btn.classList.add('bg-slate-800');
+        btn.classList.add(btn.id === 'mode-delete' ? 'text-red-400' : 'text-slate-300');
     });
     const active = document.getElementById('mode-' + mode);
-    active.classList.remove('bg-slate-800', 'text-slate-300');
-    active.classList.add('bg-teal-600', 'text-white');
+    active.classList.remove('bg-slate-800', 'text-slate-300', 'text-red-400');
+    active.classList.add(mode === 'delete' ? 'bg-red-600' : 'bg-teal-600', 'text-white');
 }
 
 function loadPreset(key) {
@@ -136,6 +133,42 @@ function updateStartDropdown() {
 
 function changeStart(val) {
     startId = Number(val);
+    runCppAnalysis();
+}
+
+function deleteLocation(id) {
+    const target = locations.find(l => l.id === id);
+    if (!target) return;
+
+    const villageCount = locations.filter(l => l.type === 'V').length;
+    if (target.type === 'V' && villageCount <= 1) {
+        alert('At least 1 village is required for BFS!');
+        return;
+    }
+
+    locations = locations.filter(l => l.id !== id);
+    roads = roads.filter(r => r.u !== id && r.v !== id);
+
+    const idMap = {};
+    locations.forEach((loc, index) => {
+        const newId = index + 1;
+        idMap[loc.id] = newId;
+        loc.id = newId;
+    });
+
+    roads.forEach(r => {
+        r.u = idMap[r.u];
+        r.v = idMap[r.v];
+    });
+
+    if (id === Number(startId)) {
+        const firstVillage = locations.find(l => l.type === 'V');
+        startId = firstVillage ? firstVillage.id : 1;
+    } else {
+        startId = idMap[startId];
+    }
+
+    updateStartDropdown();
     runCppAnalysis();
 }
 
@@ -222,7 +255,6 @@ function renderMap(data) {
         routeEdges.add(`${b}|${a}`);
     }
 
-    // Draw roads
     roads.forEach((r, idx) => {
         const u = locById[r.u], v = locById[r.v];
         if (!u || !v) return;
@@ -244,7 +276,6 @@ function renderMap(data) {
         });
     });
 
-    // Draw nodes with permanent labels
     locations.forEach(loc => {
         const isStart = loc.id === Number(startId);
         const isShelter = loc.type === 'S';
@@ -268,7 +299,9 @@ function renderMap(data) {
 
         marker.on('click', (e) => {
             L.DomEvent.stopPropagation(e);
-            if (currentMode === 'road') {
+            if (currentMode === 'delete') {
+                deleteLocation(loc.id);
+            } else if (currentMode === 'road') {
                 if (!roadStartNode) {
                     roadStartNode = loc.id;
                     marker.setStyle({ color: '#f97316', weight: 4 });
@@ -286,5 +319,4 @@ function renderMap(data) {
     });
 }
 
-// Initial Load
 loadPreset('normal');

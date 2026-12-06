@@ -205,7 +205,6 @@ function endInteractiveTour() {
     document.getElementById('tourCard').classList.add('hidden');
 }
 
-// প্রথমবার ভিজিট করলে অটোমেটিক Welcome Modal দেখাবে
 window.addEventListener('DOMContentLoaded', () => {
     updateLangButtons();
     if (!localStorage.getItem('shelterpath_seen_intro')) {
