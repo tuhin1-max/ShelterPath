@@ -1,9 +1,5 @@
 # 🌊 ShelterPath: Flood Evacuation Planner
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-14b8a6?style=for-the-badge&logo=github)](https://tuhin1-max.github.io/ShelterPath/)
-[![Backend](https://img.shields.io/badge/Backend-C%2B%2B%20%2B%20Node.js-0ea5e9?style=for-the-badge&logo=cplusplus)](https://shelterpath.onrender.com/health)
-[![Docker](https://img.shields.io/badge/Deployed%20With-Docker%20%26%20Render-2496ED?style=for-the-badge&logo=docker)](https://render.com)
-
 **ShelterPath** is a real-time, interactive **Flood Evacuation Planning System** powered by a live **C++ Graph Algorithm Engine (BFS & DFS)**. Built around a real-world map of Sunamganj, Bangladesh, it helps emergency responders and residents find the shortest safe route to the nearest flood shelter and instantly detect isolated (trapped) villages when floodwater blocks roads.
 
 🔗 **Live Website:** [https://tuhin1-max.github.io/ShelterPath/](https://tuhin1-max.github.io/ShelterPath/)
@@ -104,4 +100,3 @@ ShelterPath-Web/
 
 - **Author:** Md. Tuhin Ahammed (`ID: 2567CSE01267`)
 - **Course:** Algorithm
-- **Submitted To:** Noor Easrib Tiba, Lecturer, Department of CSE, MIU
